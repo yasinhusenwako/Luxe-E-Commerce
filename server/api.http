@@ -1,0 +1,266 @@
+### ================================================================
+### LUXE E-Commerce — Express REST API Test Suite
+### Open in VS Code with the "REST Client" extension installed.
+### Click "Send Request" above any block to test that endpoint.
+### ================================================================
+
+@baseUrl = http://localhost:5000/api
+@adminToken = PASTE_ADMIN_TOKEN_HERE
+@userToken = PASTE_USER_TOKEN_HERE
+
+
+### ================================================================
+### ① SERVER HEALTH CHECK
+### ================================================================
+
+### Root health check
+GET http://localhost:5000/
+
+
+### ================================================================
+### ② AUTH ROUTES  — /api/auth
+### ================================================================
+
+### Register a new customer
+# @name registerUser
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Customer",
+  "email": "newcustomer@test.com",
+  "password": "NewPass123!",
+  "address": {
+    "street": "123 React Lane",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "USA"
+  }
+}
+
+### Login as Admin  (copy the token → paste into @adminToken above)
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "Admin123!"
+}
+
+### Login as Regular User  (copy the token → paste into @userToken above)
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@test.com",
+  "password": "User123!"
+}
+
+### Get authenticated user profile  (requires token)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{userToken}}
+
+### Attempt profile without token  (expects 401)
+GET {{baseUrl}}/auth/profile
+
+
+### ================================================================
+### ③ PRODUCT ROUTES  — /api/products
+### ================================================================
+
+### Get all products
+GET {{baseUrl}}/products
+
+### Get products filtered by category
+GET {{baseUrl}}/products?category=Watches
+
+### Full-text search products
+GET {{baseUrl}}/products?search=leather
+
+### Get single product by ID  (replace :id with a real Mongo ObjectId)
+GET {{baseUrl}}/products/PASTE_PRODUCT_ID_HERE
+
+### Create a new product  (Admin only)
+POST {{baseUrl}}/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Matte Black Chronograph",
+  "description": "A rugged, matte-finish timepiece crafted for the modern explorer.",
+  "price": 339.00,
+  "stock": 12,
+  "category": "Watches",
+  "images": [
+    { "url": "https://picsum.photos/id/399/600/600", "public_id": "prod_watch_new" }
+  ]
+}
+
+### Update a product (Admin only)  — replace :id
+PUT {{baseUrl}}/products/PASTE_PRODUCT_ID_HERE
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "price": 299.00,
+  "stock": 20
+}
+
+### Delete a product (Admin only)  — replace :id
+DELETE {{baseUrl}}/products/PASTE_PRODUCT_ID_HERE
+Authorization: Bearer {{adminToken}}
+
+### Post a product review  (Logged-in user)  — replace :id
+POST {{baseUrl}}/products/PASTE_PRODUCT_ID_HERE/reviews
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Exceptional quality. The strap is buttery soft."
+}
+
+### Attempt review without login  (expects 401)
+POST {{baseUrl}}/products/PASTE_PRODUCT_ID_HERE/reviews
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "comment": "Nice product."
+}
+
+### Attempt create product as regular user  (expects 403)
+POST {{baseUrl}}/products
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorized Product",
+  "description": "This should be rejected.",
+  "price": 1.00,
+  "stock": 1,
+  "category": "Watches",
+  "images": []
+}
+
+
+### ================================================================
+### ④ CART ROUTES  — /api/cart
+### ================================================================
+
+### Get user's active cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{userToken}}
+
+### Add item to cart  — replace productId with a real ObjectId
+POST {{baseUrl}}/cart
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "productId": "PASTE_PRODUCT_ID_HERE",
+  "quantity": 2
+}
+
+### Update item quantity in cart  — replace :productId
+PUT {{baseUrl}}/cart/items/PASTE_PRODUCT_ID_HERE
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "quantity": 4
+}
+
+### Remove item from cart  — replace :productId
+DELETE {{baseUrl}}/cart/items/PASTE_PRODUCT_ID_HERE
+Authorization: Bearer {{userToken}}
+
+### Attempt cart access without login  (expects 401)
+GET {{baseUrl}}/cart
+
+
+### ================================================================
+### ⑤ ORDER ROUTES  — /api/orders
+### ================================================================
+
+### Place a new order from cart  (clears cart on success)
+POST {{baseUrl}}/orders
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "shippingAddress": {
+    "street": "99 Checkout Boulevard",
+    "city": "Miami",
+    "state": "FL",
+    "zip": "33101",
+    "country": "USA"
+  }
+}
+
+### Get order history for authenticated user
+GET {{baseUrl}}/orders/my-orders
+Authorization: Bearer {{userToken}}
+
+### Get all orders (Admin only)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{adminToken}}
+
+### Get all orders as regular user (expects 403)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{userToken}}
+
+### Update order status (Admin only)  — replace :id with order ObjectId
+PUT {{baseUrl}}/orders/PASTE_ORDER_ID_HERE/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "orderStatus": "shipped",
+  "paymentStatus": "paid"
+}
+
+### Update order status as regular user (expects 403)
+PUT {{baseUrl}}/orders/PASTE_ORDER_ID_HERE/status
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "orderStatus": "delivered"
+}
+
+
+### ================================================================
+### ⑥ EDGE CASES & VALIDATION ERRORS
+### ================================================================
+
+### Invalid product ID format  (expects 400)
+GET {{baseUrl}}/products/not-a-valid-id
+
+### Order with empty cart  (expects 400)
+POST {{baseUrl}}/orders
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "shippingAddress": {
+    "street": "123 Empty Cart St",
+    "city": "Chicago",
+    "state": "IL",
+    "zip": "60601",
+    "country": "USA"
+  }
+}
+
+### Register with duplicate email  (expects 400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Duplicate",
+  "email": "admin@test.com",
+  "password": "SomePass123!"
+}

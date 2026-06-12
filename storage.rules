@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper: Check if user is logged in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: Check if user is administrator
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email.toLowerCase() == 'admin@luxe.com';
+    }
+
+    // Product images path
+    match /products/{allPaths=**} {
+      allow read: if true; // Anyone can view product images
+      allow write: if isAdmin(); // Only admins can upload/delete
+    }
+
+    // User avatars/uploads
+    match /users/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}

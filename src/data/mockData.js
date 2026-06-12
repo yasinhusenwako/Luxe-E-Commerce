@@ -1,0 +1,543 @@
+export const MOCK_CATEGORIES = [
+  { name: 'Accessories', icon: 'watch', query: 'Accessories', color: 'from-indigo-50 to-indigo-100', textColor: 'text-indigo-700' },
+  { name: 'Apparel', icon: 'checkroom', query: 'Apparel', color: 'from-rose-50 to-rose-100', textColor: 'text-rose-700' },
+  { name: 'Living', icon: 'chair', query: 'Living', color: 'from-amber-50 to-amber-100', textColor: 'text-amber-700' },
+  { name: 'Watches', icon: 'schedule', query: 'Watches', color: 'from-slate-50 to-slate-100', textColor: 'text-slate-700' },
+  { name: 'Jewelry', icon: 'diamond', query: 'Jewelry', color: 'from-purple-50 to-purple-100', textColor: 'text-purple-700' },
+  { name: 'Leather Goods', icon: 'work', query: 'Leather Goods', color: 'from-yellow-50 to-yellow-100', textColor: 'text-yellow-700' },
+  { name: 'Skincare', icon: 'spa', query: 'Skincare', color: 'from-green-50 to-green-100', textColor: 'text-green-700' },
+  { name: 'Electronics', icon: 'devices', query: 'Electronics', color: 'from-sky-50 to-sky-100', textColor: 'text-sky-700' },
+];
+
+export const MOCK_PRODUCTS = [
+  {
+    id: 'p1',
+    name: 'Chronograph Minimalist',
+    brand: 'LUXE Timepieces',
+    category: 'Watches',
+    price: 295.00,
+    rating: 4.9,
+    ratingCount: 124,
+    inStock: 8,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAp4LpZS3ZXG-vOekOldowMn4L6lWjjEbfvMgDHTUVcJAeOh2qaKpnhO-f00xaJ60tkiitf86_ePM-vnmYny9tKvsLMvCc6VfYZQEzlBa-EcgVbeawUL9MXYmGL7u9QH-6VcFVGkc9QUqqX_XTh3gmrHgpVOP3a_k31tjwim9XTUlTC44pGotVyGlPJmeJX-5IrMkjVphwR9sRiKJwpurp9gXWaadW3zsToSoUQyvTXNTBvzXEsFOgbCeaGs4JJ836CdkXChe7aBA',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAp4LpZS3ZXG-vOekOldowMn4L6lWjjEbfvMgDHTUVcJAeOh2qaKpnhO-f00xaJ60tkiitf86_ePM-vnmYny9tKvsLMvCc6VfYZQEzlBa-EcgVbeawUL9MXYmGL7u9QH-6VcFVGkc9QUqqX_XTh3gmrHgpVOP3a_k31tjwim9XTUlTC44pGotVyGlPJmeJX-5IrMkjVphwR9sRiKJwpurp9gXWaadW3zsToSoUQyvTXNTBvzXEsFOgbCeaGs4JJ836CdkXChe7aBA',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDt1dLTLMVaW7mJf3lciO7S0IPPqRAJx5v5HhbEUzcaOJLvqnFuBzyN5Xyjm1eUlJqVEQMtHrBASW0gw73Jmu_io24JVdgZdrtcMlqC7f5dJVe612qU05_JK-A5m6XE345VMxkkE07D239dmrJ6gfR4gUP8JnG4NTkTahDEGV5GC8MEtKLOcs1O96kNkwx3y8DpTN9pRDOEspPPMpGfRHn8p652M0hL75U1t8G-6ibPNj8w2duP8idETL7njJ5VO86ODxsdEqpKfQ'
+    ],
+    description: 'A masterpiece of understatement. The Chronograph Minimalist combines industrial precision with an elegant watch casing and a hand-crafted premium leather strap. Designed to endure styles and seasons.',
+    sku: 'WCH-MIN-001',
+  },
+  {
+    id: 'p2',
+    name: 'Suede Stiletto Pump',
+    brand: 'LUXE Footwear',
+    category: 'Jewelry',
+    price: 450.00,
+    rating: 4.8,
+    ratingCount: 56,
+    inStock: 5,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBHs6JL2bJi7rynNpMV6R-7gIDO4p9E1H1j9p-Blpg8uBaVj8QOLo5_N-8bE88EiQIX4oVuxRKHNhBEDHgTlypu5jinqCAYivrHbFB18wAOADnclTXjNHJzgeWT5G1mMB4n6O7ZRFHXuD7v22h-k8y5uPFjzqbgoMV-Xpq0NegwRUhqddlzfHtQUAnj1gu4HlLjVIsT2lktiwj_Io1HVyZiF5EjY5VUpC5bBekbqdFxivKcZHozXIWZ52eMs-79jiWl_SkMxphctg',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBHs6JL2bJi7rynNpMV6R-7gIDO4p9E1H1j9p-Blpg8uBaVj8QOLo5_N-8bE88EiQIX4oVuxRKHNhBEDHgTlypu5jinqCAYivrHbFB18wAOADnclTXjNHJzgeWT5G1mMB4n6O7ZRFHXuD7v22h-k8y5uPFjzqbgoMV-Xpq0NegwRUhqddlzfHtQUAnj1gu4HlLjVIsT2lktiwj_Io1HVyZiF5EjY5VUpC5bBekbqdFxivKcZHozXIWZ52eMs-79jiWl_SkMxphctg'
+    ],
+    description: 'Crafted from premium Italian suede, this elegant pump features a slender stiletto heel and a structured silhouette. Designed to offer comfort and clean elegance.',
+    sku: 'FW-SUE-002',
+  },
+  {
+    id: 'p3',
+    name: 'Classic Artisan Tote',
+    brand: 'LUXE Leather',
+    category: 'Leather Goods',
+    price: 580.00,
+    rating: 4.8,
+    ratingCount: 92,
+    inStock: 12,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDzGC8NPfrtpb77CJfq9ZuV2-3RVN1l5ja9j_ZNDoQw6ZFrDexDhOXCHrHGtBckUTyNAqsz5RlROhKyUtVYc2sW9BL-ThggK1HdeX9o-6B2WoWBn3IH8PgB0PAQW0aGjUh-d1QiMHfF5gg5It1_FihmYUud4BF6_3p7adaDUczCCFRMoKBp6_c6HILAOLL5mFx5dUzYFs9sJJvP6WanuwtB-1gnn75IRBZAwZp1KEb17j5XU3vj1vAApR2nnkUL57aY1pt8ovqQGw',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDzGC8NPfrtpb77CJfq9ZuV2-3RVN1l5ja9j_ZNDoQw6ZFrDexDhOXCHrHGtBckUTyNAqsz5RlROhKyUtVYc2sW9BL-ThggK1HdeX9o-6B2WoWBn3IH8PgB0PAQW0aGjUh-d1QiMHfF5gg5It1_FihmYUud4BF6_3p7adaDUczCCFRMoKBp6_c6HILAOLL5mFx5dUzYFs9sJJvP6WanuwtB-1gnn75IRBZAwZp1KEb17j5XU3vj1vAApR2nnkUL57aY1pt8ovqQGw'
+    ],
+    description: 'Everyday utilitarian perfection. The Classic Artisan Tote is made from thick, vegetable-tanned leather that develops a beautiful patina over time. Spacious interior with an organizing zip pocket.',
+    sku: 'LTH-TOT-003',
+  },
+  {
+    id: 'p4',
+    name: 'Geometric Gold Pendant',
+    brand: 'LUXE Jewelry',
+    category: 'Jewelry',
+    price: 320.00,
+    rating: 4.7,
+    ratingCount: 38,
+    inStock: 15,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBBaWe3hyt3LSs2obz0RNdYJQKdf9PZLbXVL_-9IW8WpVKI85Pjpn2hQ3Px9_2FuplLPXmPjuygqrWYEwePgsP9zi6naO3XfK1Ym_jvEcDBSMZHtpCNkG2vwSjX-YKY9HiTjuRYyMp9nn0VdhbIZccYp9sOprpqquyWZovuqLJw6zVZXraGBHBiKVNowtEL_KL-DPUB9X0-gouH_LTEdw9v1F0DYaVswkBq-hjfgOkbrtrCu5OEwaQUoc5DaH1yT87bFpWlj1C50Q',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBBaWe3hyt3LSs2obz0RNdYJQKdf9PZLbXVL_-9IW8WpVKI85Pjpn2hQ3Px9_2FuplLPXmPjuygqrWYEwePgsP9zi6naO3XfK1Ym_jvEcDBSMZHtpCNkG2vwSjX-YKY9HiTjuRYyMp9nn0VdhbIZccYp9sOprpqquyWZovuqLJw6zVZXraGBHBiKVNowtEL_KL-DPUB9X0-gouH_LTEdw9v1F0DYaVswkBq-hjfgOkbrtrCu5OEwaQUoc5DaH1yT87bFpWlj1C50Q'
+    ],
+    description: 'An elegant geometry of lines. This 18k solid gold chain features a custom triangular pendant that catches light at every angle. Meticulously polished.',
+    sku: 'JW-PEN-004',
+  },
+  {
+    id: 'p5',
+    name: 'Acoustic Over-Ear Studio',
+    brand: 'LUXE Audio',
+    category: 'Accessories',
+    price: 320.00,
+    rating: 4.9,
+    ratingCount: 210,
+    inStock: 6,
+    isNewArrival: false,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBQLBQpluZnVRaqP-9nzAfZvThyi0L3uPEfMdUoZi0Wp7LztWVIJqy2MAYaLhh9rj2TmiNSz0S7qb4C6L26GQV6iJIKEsza9P1VrKUMMqIt-C-EPQx68lKWJmvYwydv-KV9Y2Y42GPFJ7YwSiXhaI-xNKq9RTRTGZa6mw_Jus9wwufABltUcPBWVLnpnzce6Uyw5F53Ko16CiFx6OgOcQyFGiZWes6Ao0QUJ660BDQRCA-3DfljEtbxhsH9ayxLZpj60wQCN9kZ1A',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBQLBQpluZnVRaqP-9nzAfZvThyi0L3uPEfMdUoZi0Wp7LztWVIJqy2MAYaLhh9rj2TmiNSz0S7qb4C6L26GQV6iJIKEsza9P1VrKUMMqIt-C-EPQx68lKWJmvYwydv-KV9Y2Y42GPFJ7YwSiXhaI-xNKq9RTRTGZa6mw_Jus9wwufABltUcPBWVLnpnzce6Uyw5F53Ko16CiFx6OgOcQyFGiZWes6Ao0QUJ660BDQRCA-3DfljEtbxhsH9ayxLZpj60wQCN9kZ1A'
+    ],
+    description: 'High-fidelity audio wrapped in absolute comfort. These over-ear studio headphones feature custom active noise cancelling, organic leather cushions, and clear, spatial sound tuning.',
+    sku: 'AUD-HD-005',
+  },
+  {
+    id: 'p6',
+    name: 'Sculptural Trainer V2',
+    brand: 'LUXE Footwear',
+    category: 'Accessories',
+    price: 185.00,
+    rating: 4.6,
+    ratingCount: 47,
+    inStock: 3,
+    isNewArrival: false,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCxv4HPj756dAe69QNhH5OXC6UlC47IMyHtBoLiGe-J3f8C67Cxm4sVeNoZy6AYzj7T5krEOaHOlGcJljN5Ht2Ov8eUE6GOwnF7vVZRN6yFd8R6uDYllUwW2KeBERhjJCfUtge8q-jVaqJZQBFv6AC3hxAUnzLr-9tscFpKwJS9-B7n1zS1yr-5Yfx_tm1r7-IXGPxd3_4j1mcsuQu-JY57F1AHVk06Ai2GkePd0DxQaM368KIDmdMHKB1mwu9unwMSe7UZvZ2zTw',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCxv4HPj756dAe69QNhH5OXC6UlC47IMyHtBoLiGe-J3f8C67Cxm4sVeNoZy6AYzj7T5krEOaHOlGcJljN5Ht2Ov8eUE6GOwnF7vVZRN6yFd8R6uDYllUwW2KeBERhjJCfUtge8q-jVaqJZQBFv6AC3hxAUnzLr-9tscFpKwJS9-B7n1zS1yr-5Yfx_tm1r7-IXGPxd3_4j1mcsuQu-JY57F1AHVk06Ai2GkePd0DxQaM368KIDmdMHKB1mwu9unwMSe7UZvZ2zTw'
+    ],
+    description: 'An architectural take on athletic wear. Made from high-rebound recycled rubber outsoles and a breathable grey knit mesh. Merging ergonomics with high-end style.',
+    sku: 'FW-TRN-006',
+  },
+  {
+    id: 'p7',
+    name: 'Utility Daypack',
+    brand: 'LUXE Leather',
+    category: 'Leather Goods',
+    price: 140.00,
+    rating: 4.8,
+    ratingCount: 81,
+    inStock: 9,
+    isNewArrival: false,
+    isBestseller: false,
+    isSale: true,
+    originalPrice: 175.00,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAa9obCUtrfL3ThdFUV0wkweG_49vqxH2zFPjY2GlwtJnNurW1DaMVbQ4emNwpvyiRGmetydassZyyaDP2f34YuQ5JqZvCnt94pz-xzqhWRLJpqWvQOUdmT27TsshFk2sMszjhYYyM9uk1P4Xkr6f4gI6TQAZ9PApHz3t_caQOPKfF57fb17RH-qBEcz4ZhqnLj6htmcO0vxeaaY0NsjNlvWT-ArAo9-oLcNDo4Sz838uLAHbPLG3tR3KkV1Veo75MY2NcUJgINFQ',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAa9obCUtrfL3ThdFUV0wkweG_49vqxH2zFPjY2GlwtJnNurW1DaMVbQ4emNwpvyiRGmetydassZyyaDP2f34YuQ5JqZvCnt94pz-xzqhWRLJpqWvQOUdmT27TsshFk2sMszjhYYyM9uk1P4Xkr6f4gI6TQAZ9PApHz3t_caQOPKfF57fb17RH-qBEcz4ZhqnLj6htmcO0vxeaaY0NsjNlvWT-ArAo9-oLcNDo4Sz838uLAHbPLG3tR3KkV1Veo75MY2NcUJgINFQ'
+    ],
+    description: 'Premium structural canvas pack designed for the modern commuter. Features hidden passport pockets, protective 16" laptop sleeve, and water-repellent zippers.',
+    sku: 'LTH-DPK-007',
+  },
+  {
+    id: 'p8',
+    name: 'Ceramic Pour-Over Set',
+    brand: 'LUXE Living',
+    category: 'Living',
+    price: 85.00,
+    rating: 4.9,
+    ratingCount: 145,
+    inStock: 14,
+    isNewArrival: false,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUod9n1wHOtCIeCs7SQjbOk9tjrLBfCJjJvaeb-Fq3Ok8fQG0XUU4ikFe818sbZyHE2VmgplVPwF-vd-WPvUwKMg8wJjCM3CHzptWm6xvpJ1xEMyYhk1NnmFdXXKBSSVyIGWan0gIBVYqnblDu-rYKagE5s47-aFm90FSAI_C8ReJKabHk5dtMonXqUiN59xoebQPrLJXpSjenURira_TTeRlxAG_fc9Asy-kwgxEy1d7XyBNBKozGblbayqq5ttlRWgrua6kRPQ',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBUod9n1wHOtCIeCs7SQjbOk9tjrLBfCJjJvaeb-Fq3Ok8fQG0XUU4ikFe818sbZyHE2VmgplVPwF-vd-WPvUwKMg8wJjCM3CHzptWm6xvpJ1xEMyYhk1NnmFdXXKBSSVyIGWan0gIBVYqnblDu-rYKagE5s47-aFm90FSAI_C8ReJKabHk5dtMonXqUiN59xoebQPrLJXpSjenURira_TTeRlxAG_fc9Asy-kwgxEy1d7XyBNBKozGblbayqq5ttlRWgrua6kRPQ'
+    ],
+    description: 'Quiet coffee rituals. Includes a thick matte ceramic dripper, a double-walled glass server, and an obsidian-finished matching mug. Keeps coffee piping hot.',
+    sku: 'LIV-PO-008',
+  },
+  {
+    id: 'p9',
+    name: 'Pod True Wireless',
+    brand: 'LUXE Audio',
+    category: 'Accessories',
+    price: 199.00,
+    rating: 4.7,
+    ratingCount: 330,
+    inStock: 22,
+    isNewArrival: false,
+    isBestseller: false,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCO002Hsaig3KL7F0BHmIiwXKRitThmGPsKqXRW1va9sBK5InBDmdRpNy2nSi1CnvSDkN75ZGC1IgX-TvqeAX4dBbvdYGVmOlAmb75HbtQ3N0-1fmwRJps5Hmuv5pH8Vsjph7tE0bHmTm1UaJdoYZYa_KXz0MUcoY8znchCCoFS0SrTiQArTkpyYFTlGGK6NP8dK0xs64kUqAsqUjRMhvjgnLny0XvmMOu1TqYF7VdHR-iKjNqyfwL2rZFrq_pd9elFhHJqp7GGig',
+    thumbnails: [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCO002Hsaig3KL7F0BHmIiwXKRitThmGPsKqXRW1va9sBK5InBDmdRpNy2nSi1CnvSDkN75ZGC1IgX-TvqeAX4dBbvdYGVmOlAmb75HbtQ3N0-1fmwRJps5Hmuv5pH8Vsjph7tE0bHmTm1UaJdoYZYa_KXz0MUcoY8znchCCoFS0SrTiQArTkpyYFTlGGK6NP8dK0xs64kUqAsqUjRMhvjgnLny0XvmMOu1TqYF7VdHR-iKjNqyfwL2rZFrq_pd9elFhHJqp7GGig'
+    ],
+    description: 'Pure acoustic design. Pod wireless features instant pairing, crystal clear stereo calls, and an elegant charging case resembling a smooth beach pebble.',
+    sku: 'AUD-POD-009',
+  },
+  {
+    id: 'p10',
+    name: 'Minimalist Leather Wallet',
+    brand: 'LUXE Leather',
+    category: 'Leather Goods',
+    price: 95.00,
+    rating: 4.8,
+    ratingCount: 104,
+    inStock: 14,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'Ultra-thin front pocket wallet made from high-grade full-grain leather. Accommodates up to 8 cards and folded bills with integrated RFID shielding.',
+    sku: 'LTH-WLT-010',
+  },
+  {
+    id: 'p11',
+    name: 'Essential Oil Diffuser',
+    brand: 'LUXE Wellness',
+    category: 'Living',
+    price: 110.00,
+    rating: 4.6,
+    ratingCount: 75,
+    inStock: 10,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'A sculptural ultrasonic diffuser carved from solid porcelain. Operates silently for up to 8 hours, infusing your space with a fine, cool mist.',
+    sku: 'LIV-DIF-011',
+  },
+  {
+    id: 'p12',
+    name: 'Linen Duvet Cover Set',
+    brand: 'LUXE Living',
+    category: 'Living',
+    price: 260.00,
+    rating: 4.9,
+    ratingCount: 88,
+    inStock: 4,
+    isNewArrival: false,
+    isBestseller: true,
+    isSale: true,
+    originalPrice: 310.00,
+    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'Woven from 100% organic French flax linen. Pre-washed for exceptional softness, providing a highly breathable, relaxed texture for deep sleep.',
+    sku: 'LIV-DV-012',
+  },
+  {
+    id: 'p13',
+    name: 'Geometric Brass Keyring',
+    brand: 'LUXE Jewelry',
+    category: 'Jewelry',
+    price: 45.00,
+    rating: 4.5,
+    ratingCount: 32,
+    inStock: 25,
+    isNewArrival: false,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'A solid brass hexagonal key ring combining geometric symmetry with daily durability. Features a secure screw-lock mechanism.',
+    sku: 'JW-KEY-013',
+  },
+  {
+    id: 'p14',
+    name: 'Minimalist Desk Lamp',
+    brand: 'LUXE Living',
+    category: 'Living',
+    price: 175.00,
+    rating: 4.7,
+    ratingCount: 41,
+    inStock: 6,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'An architectural table lamp featuring a solid concrete base and a rotatable black steel dome. Emits warm, ambient downlight.',
+    sku: 'LIV-LMP-014',
+  },
+  {
+    id: 'p15',
+    name: 'Merino Wool Throw Blanket',
+    brand: 'LUXE Living',
+    category: 'Living',
+    price: 195.00,
+    rating: 4.8,
+    ratingCount: 63,
+    inStock: 7,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'Luxuriously soft throw blanket knitted from 100% extra-fine Merino wool. Features a delicate waffle pattern in warm cream tones.',
+    sku: 'LIV-THR-015',
+  },
+  {
+    id: 'p16',
+    name: 'Cashmere Crewneck Sweater',
+    brand: 'LUXE Apparel',
+    category: 'Apparel',
+    price: 340.00,
+    rating: 4.9,
+    ratingCount: 77,
+    inStock: 9,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=600',
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=600',
+    ],
+    description: 'Grade-A pure Mongolian cashmere in a relaxed crewneck silhouette. Naturally regulates temperature, supremely soft, and built to last decades.',
+    sku: 'APP-CSH-016',
+  },
+  {
+    id: 'p17',
+    name: 'Slim Tailored Chinos',
+    brand: 'LUXE Apparel',
+    category: 'Apparel',
+    price: 145.00,
+    rating: 4.7,
+    ratingCount: 112,
+    inStock: 18,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'Precision-cut from a Japanese stretch-cotton blend. These slim chinos move with you, wrinkle-resist through long days, and dress up or down effortlessly.',
+    sku: 'APP-CHN-017',
+  },
+  {
+    id: 'p18',
+    name: 'Structured Linen Blazer',
+    brand: 'LUXE Apparel',
+    category: 'Apparel',
+    price: 420.00,
+    rating: 4.8,
+    ratingCount: 44,
+    inStock: 5,
+    isNewArrival: true,
+    isBestseller: false,
+    isSale: false,
+    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'A contemporary take on a wardrobe cornerstone. Lightweight Italian linen with a floating canvas chest lining for shape without stiffness.',
+    sku: 'APP-BLZ-018',
+  },
+  {
+    id: 'p19',
+    name: 'Vitamin C Serum',
+    brand: 'LUXE Skincare',
+    category: 'Skincare',
+    price: 78.00,
+    rating: 4.9,
+    ratingCount: 289,
+    inStock: 30,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: '20% L-ascorbic acid in a featherlight water-serum base. Brightens, firms, and shields from oxidative stress. Fragrance-free and dermatologist-tested.',
+    sku: 'SKN-SRM-019',
+  },
+  {
+    id: 'p20',
+    name: 'Midnight Face Cream',
+    brand: 'LUXE Skincare',
+    category: 'Skincare',
+    price: 120.00,
+    rating: 4.8,
+    ratingCount: 163,
+    inStock: 14,
+    isNewArrival: false,
+    isBestseller: false,
+    isSale: true,
+    originalPrice: 145.00,
+    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'An ultra-rich overnight cream blended with bakuchiol, squalane, and ceramides. Wake up to visibly plumper, smoother skin every morning.',
+    sku: 'SKN-CRM-020',
+  },
+  {
+    id: 'p21',
+    name: 'Bamboo Face Mist',
+    brand: 'LUXE Skincare',
+    category: 'Skincare',
+    price: 45.00,
+    rating: 4.6,
+    ratingCount: 95,
+    inStock: 24,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'An instant-hydration mist powered by bamboo water, hyaluronic acid, and aloe vera. Set makeup, refresh skin, and soothe sensitivity throughout the day.',
+    sku: 'SKN-MST-021',
+  },
+  {
+    id: 'p22',
+    name: 'Compact Mirrorless Camera',
+    brand: 'LUXE Electronics',
+    category: 'Electronics',
+    price: 1299.00,
+    rating: 4.9,
+    ratingCount: 54,
+    inStock: 4,
+    isNewArrival: true,
+    isBestseller: false,
+    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: '26MP full-frame sensor in a palm-sized body. Shoots 4K/60fps, features in-body stabilization, and connects via Wi-Fi for instant sharing.',
+    sku: 'ELC-CAM-022',
+  },
+  {
+    id: 'p23',
+    name: 'Mechanical Keyboard',
+    brand: 'LUXE Electronics',
+    category: 'Electronics',
+    price: 225.00,
+    rating: 4.8,
+    ratingCount: 138,
+    inStock: 11,
+    isNewArrival: false,
+    isBestseller: true,
+    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'Tactile low-profile switches in a CNC-machined aluminium frame. Per-key RGB, USB-C detachable cable, and a 75% compact layout for modern desks.',
+    sku: 'ELC-KBD-023',
+  },
+  {
+    id: 'p24',
+    name: 'Smart Home Hub',
+    brand: 'LUXE Electronics',
+    category: 'Electronics',
+    price: 189.00,
+    rating: 4.7,
+    ratingCount: 67,
+    inStock: 8,
+    isNewArrival: false,
+    isBestseller: false,
+    isSale: true,
+    originalPrice: 229.00,
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=600',
+    thumbnails: [
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=600'
+    ],
+    description: 'A beautifully minimal hub that bridges Zigbee, Z-Wave, and Matter protocols. Controls thousands of smart home devices from one whisper-quiet device.',
+    sku: 'ELC-HUB-024',
+  },
+];
+
+export const MOCK_REVIEWS = [
+  {
+    id: 'r1',
+    productId: 'p1',
+    user: 'Alexander V.',
+    rating: 5,
+    date: 'May 14, 2026',
+    comment: 'Exquisite watch. The leather is extremely comfortable and the build feels premium. Simple design, matches everything.'
+  },
+  {
+    id: 'r2',
+    productId: 'p1',
+    user: 'Sarah K.',
+    rating: 4,
+    date: 'June 01, 2026',
+    comment: 'Super clean dial. Replaced my chunky smartwatch and I love the calm feedback it gives. Highly recommend!'
+  },
+  {
+    id: 'r3',
+    productId: 'p3',
+    user: 'Marcus T.',
+    rating: 5,
+    date: 'April 20, 2026',
+    comment: 'The Artisan Tote is everything I hoped for. The leather already has a gorgeous sheen and it fits my 15" laptop perfectly.'
+  },
+  {
+    id: 'r4',
+    productId: 'p5',
+    user: 'Priya M.',
+    rating: 5,
+    date: 'May 30, 2026',
+    comment: 'Best headphones I\'ve ever owned. The noise cancellation is stellar and the organic leather cushions are incredibly comfortable.'
+  },
+  {
+    id: 'r5',
+    productId: 'p16',
+    user: 'Emma R.',
+    rating: 5,
+    date: 'June 02, 2026',
+    comment: 'The cashmere is impossibly soft. Worth every penny — this sweater will last a lifetime if you care for it properly.'
+  },
+  {
+    id: 'r6',
+    productId: 'p19',
+    user: 'David L.',
+    rating: 5,
+    date: 'May 25, 2026',
+    comment: 'Noticed visible brightening in two weeks. The formula absorbs quickly and doesn\'t pill under sunscreen. A holy grail product.'
+  },
+];
+
+export const MOCK_ORDERS = [
+  {
+    id: 'ORD-90812',
+    date: 'June 05, 2026',
+    items: [
+      { id: 'p1', name: 'Chronograph Minimalist', price: 295.00, quantity: 1, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAp4LpZS3ZXG-vOekOldowMn4L6lWjjEbfvMgDHTUVcJAeOh2qaKpnhO-f00xaJ60tkiitf86_ePM-vnmYny9tKvsLMvCc6VfYZQEzlBa-EcgVbeawUL9MXYmGL7u9QH-6VcFVGkc9QUqqX_XTh3gmrHgpVOP3a_k31tjwim9XTUlTC44pGotVyGlPJmeJX-5IrMkjVphwR9sRiKJwpurp9gXWaadW3zsToSoUQyvTXNTBvzXEsFOgbCeaGs4JJ836CdkXChe7aBA' },
+      { id: 'p8', name: 'Ceramic Pour-Over Set', price: 85.00, quantity: 1, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUod9n1wHOtCIeCs7SQjbOk9tjrLBfCJjJvaeb-Fq3Ok8fQG0XUU4ikFe818sbZyHE2VmgplVPwF-vd-WPvUwKMg8wJjCM3CHzptWm6xvpJ1xEMyYhk1NnmFdXXKBSSVyIGWan0gIBVYqnblDu-rYKagE5s47-aFm90FSAI_C8ReJKabHk5dtMonXqUiN59xoebQPrLJXpSjenURira_TTeRlxAG_fc9Asy-kwgxEy1d7XyBNBKozGblbayqq5ttlRWgrua6kRPQ' }
+    ],
+    total: 410.40,
+    status: 'Delivered',
+    shippingAddress: {
+      name: 'Jane Doe',
+      address: '100 Minimalist Way',
+      city: 'San Francisco',
+      postalCode: '94103',
+      country: 'USA'
+    }
+  },
+  {
+    id: 'ORD-77621',
+    date: 'June 10, 2026',
+    items: [
+      { id: 'p3', name: 'Classic Artisan Tote', price: 580.00, quantity: 1, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDzGC8NPfrtpb77CJfq9ZuV2-3RVN1l5ja9j_ZNDoQw6ZFrDexDhOXCHrHGtBckUTyNAqsz5RlROhKyUtVYc2sW9BL-ThggK1HdeX9o-6B2WoWBn3IH8PgB0PAQW0aGjUh-d1QiMHfF5gg5It1_FihmYUud4BF6_3p7adaDUczCCFRMoKBp6_c6HILAOLL5mFx5dUzYFs9sJJvP6WanuwtB-1gnn75IRBZAwZp1KEb17j5XU3vj1vAApR2nnkUL57aY1pt8ovqQGw' }
+    ],
+    total: 626.40,
+    status: 'Processing',
+    shippingAddress: {
+      name: 'Jane Doe',
+      address: '100 Minimalist Way',
+      city: 'San Francisco',
+      postalCode: '94103',
+      country: 'USA'
+    }
+  }
+];
